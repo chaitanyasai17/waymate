@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+@import "tailwindcss";
+
+/*
+  WayMate Design Tokens — Warm Paper & Highway Forest Palette
+  Following unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+
+  Neutral ramp (warm paper):
+    page:      #f6f4ef
+    card:      #ffffff
+    raised:    #efece6
+    ink:       #1b1917
+    secondary: #57534e
+    muted:     #78716c
+    hairline:  rgba(27, 25, 23, 0.10)
+
+  Accent (highway forest green — quiet, grounded, 9.5:1 contrast with white):
+    emerald-* -> forest green accent
+    sky-*     -> warm charcoal ink (headings, dark footer anchor)
+*/
+@theme {
+  --color-paper: #f6f4ef;
+  --color-raised: #efece6;
+  --color-ink: #1b1917;
+  --color-ink-secondary: #57534e;
+  --color-ink-muted: #78716c;
+  --color-hairline: rgba(27, 25, 23, 0.1);
+
+  --color-emerald-50: #eef3f0;
+  --color-emerald-100: #d8e4dd;
+  --color-emerald-200: #b8ccc0;
+  --color-emerald-300: #87aa96;
+  --color-emerald-400: #4b7d64;
+  --color-emerald-500: #164e3b;
+  --color-emerald-600: #113d2e;
+  --color-emerald-700: #0d2f23;
+  --color-emerald-800: #0a241b;
+  --color-emerald-900: #071913;
+  --color-emerald-950: #040f0b;
+
+  --color-sky-50: #f1efe9;
+  --color-sky-100: #e3e0d8;
+  --color-sky-200: #cdc8bc;
+  --color-sky-300: #a8a296;
+  --color-sky-400: #78716c;
+  --color-sky-500: #1b1917;
+  --color-sky-600: #292622;
+  --color-sky-700: #171513;
+  --color-sky-800: #12110f;
+  --color-sky-900: #0d0c0b;
+
+  --color-amber-50: #fbf5ea;
+  --color-amber-100: #f3e4c6;
+  --color-amber-200: #e6cb94;
+  --color-amber-500: #b45309;
+  --color-amber-600: #92400e;
+  --color-amber-700: #78350f;
+  --color-amber-800: #5c2a0d;
+  --color-amber-900: #451f0a;
+
+  --color-rose-50: #fbf1f1;
+  --color-rose-100: #f3dada;
+  --color-rose-200: #e6baba;
+  --color-rose-500: #b42318;
+  --color-rose-600: #961d14;
+  --color-rose-700: #7a1810;
+
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: var(--font-sans);
+  color: #1b1917;
+  background-color: #f6f4ef;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6f4ef;
+  color: #1b1917;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.border-hairline {
+  border-color: rgba(27, 25, 23, 0.1);
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 25, 23, 0.09);
+  box-shadow: 0 1px 2px rgba(27, 25, 23, 0.04);
+}
+
+.surface-raised {
+  background-color: #efece6;
+  border: 1px solid rgba(27, 25, 23, 0.08);
+}
+
+.shadow-overlay {
+  box-shadow: 0 12px 32px rgba(27, 25, 23, 0.08), 0 2px 6px rgba(27, 25, 23, 0.04);
+}
+
+/* Input autofill stays warm white */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #efece6 inset !important;
+  -webkit-text-fill-color: #1b1917 !important;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f6f4ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1ccc2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a296;
+}
+
+/* Focus ring for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #164e3b;
+  outline-offset: 2px;
+}
+
+/* ==================== RESTRAINED MOTION (unslop Pass 9) ==================== */
+/* Single easing curve, short durations, transform + opacity only, zero loops */
+
+@keyframes wm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wm-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wm-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: wm-fade-in 220ms var(--ease-ui) both;
+}
+
+.animate-enter {
+  animation: wm-enter 380ms var(--ease-ui) both;
+}
+
+.animate-modal-in {
+  animation: wm-modal-in 200ms var(--ease-ui) both;
+}
+
+/* Scroll reveal (single short fade + rise, never sliding sideways) */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-ui), transform 420ms var(--ease-ui);
+}
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tactile button press */
+.press {
+  transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui), transform 120ms var(--ease-ui);
+}
+.press:active {
+  transform: scale(0.98);
+}
+
+/* Smooth CSS accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease-ui);
+}
+.accordion-content.is-open {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Neutral skeleton */
+.skeleton-shimmer {
+  background-color: #efece6;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

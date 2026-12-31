@@ -1,0 +1,11 @@
+node_modules/
+**/node_modules/
+frontend/dist/
+.vercel/
+.env
+backend/.env
+*.db
+*.db-journal
+*.log
+.DS_Store
+Thumbs.db
